@@ -1,5 +1,6 @@
 pipeline {
   agent any // your agent label
+
   options { disableConcurrentBuilds(); timeout(time: 45, unit: 'MINUTES') }
   environment {
     AWS_REGION = 'us-east-1'
