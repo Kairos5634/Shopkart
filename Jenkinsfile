@@ -74,7 +74,7 @@ def deploy(String cluster, String family) {
          | del(.taskDefinitionArn,.revision,.status,.requiresAttributes,.compatibilities,.registeredAt,.registeredBy)' > taskdef.json
       ARN=$(aws ecs register-task-definition --region $AWS_REGION --cli-input-json file://taskdef.json --query taskDefinition.taskDefinitionArn --output text)
       aws ecs update-service --region $AWS_REGION --cluster $CLUSTER --service $SERVICE --task-definition $ARN > /dev/null
-      aws ecs wait services-stable --region $AWS_REGION --cluster $CLUSTER --services $SERVICE
+      aws ecs wait services-stable --region $AWS_REGION --cluster $CLUSTER --services $SERVICE || aws ecs wait services-stable --region $AWS_REGION --cluster $CLUSTER --services $SERVICE
     '''
   }
 }
